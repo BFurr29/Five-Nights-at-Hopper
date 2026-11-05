@@ -14,6 +14,8 @@ right_desk, right_desk_rect = right_desk()
 hero = Hero(320, 450)
 left_door = LeftDoor(50, 400)
 right_door = RightDoor(450, 400)
+computer = Computer(450, 420)
+radio = Radio(50, 420)
 
 running = True
 while running:
@@ -42,6 +44,8 @@ while running:
     hero.draw_hero(screen)
     left_door.draw_left_door(screen)
     right_door.draw_right_door(screen)
+    computer.draw_computer(screen)
+    radio.draw_radio(screen)
     hero.update()
     
     clock.tick(60)

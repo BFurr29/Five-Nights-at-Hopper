@@ -1,5 +1,7 @@
 import pygame
-from random import choice
+
+SCALE_FACTOR = 1
+GROWTH_RATE = 0.5
 
 def draw_room():
     background = pygame.Surface((640,640))
@@ -34,11 +36,11 @@ class LeftDoor():
     
     def __init__(self, x, y):
         super().__init__()
-        left_door = pygame.image.load("left_door.png")
+        self.image = pygame.image.load("left_door.png")
         self.rect = self.image.get_rect()
         self.rect.center = (x, y)
     
-    def draw_left_door():
+    def draw_left_door(self, screen):
         screen.blit(self.image, self.rect)
         
 class RightDoor():
@@ -49,7 +51,7 @@ class RightDoor():
         self.rect = self.image.get_rect()
         self.rect.center = (x, y)
         
-    def draw_right_door():
+    def draw_right_door(self, screen):
         screen.blit(self.image, self.rect)
 
 class Computer():
@@ -103,18 +105,23 @@ class Hero():
         
     def draw_hero(self, screen):
         screen.blit(self.image, self.rect)
-        
+
 class Enemy():
 
     def __init__(self, x, y):
         super().__init__()
-        self.image = pygame.image.load(choice)
+        self.image = pygame.image.load('enemy1.png')
         self.rect = self.image.get_rect()
         self.rect.center = (x,y)
+        
+    def update(self):
+        dt = clock.tick(60)/1000
+        SCALE_FACTOR = GROWTH_FACTOR * dt
+        self.image = pygame.transfrom.scale_by(self.image, SCALE_FACTOR)
     
     def draw_enemy(self, screen):
         screen.blit(self.image, self.rect)
-   
+
 def quit_game():
     pygame.quit()
     exit(0)
