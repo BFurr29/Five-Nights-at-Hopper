@@ -118,6 +118,7 @@ class Enemy():
         dt = clock.tick(60)/1000
         SCALE_FACTOR = GROWTH_FACTOR * dt
         self.image = pygame.transfrom.scale_by(self.image, SCALE_FACTOR)
+        self.rect = self.image.get_rect()
     
     def draw_enemy(self, screen):
         screen.blit(self.image, self.rect)
