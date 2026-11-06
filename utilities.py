@@ -1,7 +1,5 @@
 import pygame
-
-SCALE_FACTOR = 1
-GROWTH_RATE = 0.5
+import random
 
 def draw_room():
     background = pygame.Surface((640,640))
@@ -19,17 +17,39 @@ def title_screen():
     subtitle_rect = subtitle.get_rect()
     subtitle_rect.center = (320,370)
     return title, title_rect, subtitle, subtitle_rect
+
+def win_screen():
+    my_win_font = pygame.font.Font("youmurdererbb_reg.ttf",100)
+    win_title = my_win_font.render("You Survived", True, (0,0,0))
+    win_title_rect = win_title.get_rect()
+    win_title_rect.center = (320,300)
+    my_win_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",40)
+    win_subtitle = my_win_subtitle_font.render("Press Spacebar to Continue to Night 2", True, (0,0,0))
+    win_subtitle_rect = win_subtitle.get_rect()
+    win_subtitle_rect.center = (320,370)
+    return win_title, win_title_rect, win_subtitle, win_subtitle_rect
+
+def loss_screen():
+    my_loss_title_font = pygame.font.Font("youmurdererbb_reg.ttf",100)
+    loss_title = my_loss_title_font.render("You Died", True, (0,0,0))
+    loss_title_rect = loss_title.get_rect()
+    loss_title_rect.center = (320,300)
+    my_loss_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",40)
+    loss_subtitle = my_loss_subtitle_font.render("Press Spacebar to Exit", True, (0,0,0))
+    loss_subtitle_rect = loss_subtitle.get_rect()
+    loss_subtitle_rect.center = (320,370)
+    return loss_title, loss_title_rect, loss_subtitle, loss_subtitle_rect
     
 def left_desk():
     left_desk = pygame.image.load("left_desk.png")
     left_desk_rect = left_desk.get_rect()
-    left_desk_rect.center = (150, 450)
+    left_desk_rect.center = (190, 480)
     return left_desk, left_desk_rect
 
 def right_desk():
     right_desk = pygame.image.load("right_desk.png")
     right_desk_rect = right_desk.get_rect()
-    right_desk_rect.center = (450, 450)
+    right_desk_rect.center = (450, 480)
     return right_desk, right_desk_rect
 
 class LeftDoor():
@@ -88,16 +108,12 @@ class Hero():
     def update(self):
         keys = pygame.key.get_pressed()
         if keys[pygame.K_a]:
-            self.x -= 5
+            self.x -= 3
         if keys[pygame.K_d]:
-            self.x += 5
+            self.x += 3
                 
-            self.rect.centerx = self.x
+        self.rect.centerx = self.x
             
-        if self.rect.top < 0:
-            self.rect.top = 0
-        if self.rect.bottom > 640:
-            self.rect.bottom = 640
         if self.rect.left < 0:
             self.rect.left = 0
         if self.rect.right > 640:
@@ -110,15 +126,26 @@ class Enemy():
 
     def __init__(self, x, y):
         super().__init__()
-        self.image = pygame.image.load('enemy1.png')
+        image_number = random.randint(1,4)
+        if image_number == 1:
+            self.original_image = pygame.image.load('enemy1.png').convert_alpha()
+        elif image_number == 2:
+            self.original_image = pygame.image.load('enemy2.png').convert_alpha()
+        elif image_number == 3:
+            self.original_image = pygame.image.load('enemy3.png').convert_alpha()
+        else:
+            self.original_image = pygame.image.load('enemy4.png').convert_alpha()
+        self.scale_multiplier = 1
+        self.image = self.original_image
         self.rect = self.image.get_rect()
-        self.rect.center = (x,y)
+        self.rect.center = (x, y)
         
     def update(self):
-        dt = clock.tick(60)/1000
-        SCALE_FACTOR = GROWTH_FACTOR * dt
-        self.image = pygame.transfrom.scale_by(self.image, SCALE_FACTOR)
+        self.scale_multiplier += 0.015
+        old_center = self.rect.center
+        self.image = pygame.transform.smoothscale_by(self.original_image, self.scale_multiplier)
         self.rect = self.image.get_rect()
+        self.rect.center = old_center
     
     def draw_enemy(self, screen):
         screen.blit(self.image, self.rect)
