@@ -42,7 +42,7 @@ def loss_screen():
 
 def game_win_screen():
     my_game_win_font = pygame.font.Font("youmurdererbb_reg.ttf",100)
-    game_win_title = my_game_win_font.render("You Won", True, (0,0,0))
+    game_win_title = my_game_win_font.render("You Win", True, (0,0,0))
     game_win_title_rect = game_win_title.get_rect()
     game_win_title_rect.center = (320,300)
     my_game_win_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",40)

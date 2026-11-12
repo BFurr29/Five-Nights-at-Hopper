@@ -17,3 +17,4 @@ survive by closing the heavy security doors and turning off the radio.
 * Press D to move to the right
 * Press E to close the door
 * Press F to turn off the radio
+* Survive five nights to win
