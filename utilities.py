@@ -9,7 +9,7 @@ def draw_room():
 
 def title_screen():
     my_title_font = pygame.font.Font("youmurdererbb_reg.ttf",100)
-    title = my_title_font.render("Final Project", True, (0,0,0))
+    title = my_title_font.render("Five Nights at Hopper", True, (0,0,0))
     title_rect = title.get_rect()
     title_rect.center = (320,300)
     my_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",40)
@@ -18,7 +18,7 @@ def title_screen():
     subtitle_rect.center = (320,370)
     return title, title_rect, subtitle, subtitle_rect
 
-def win_screen():
+def win_screen(night):
     my_win_font = pygame.font.Font("youmurdererbb_reg.ttf",100)
     win_title = my_win_font.render("You Survived", True, (0,0,0))
     win_title_rect = win_title.get_rect()
@@ -27,7 +27,7 @@ def win_screen():
     win_subtitle = my_win_subtitle_font.render(f"Press Spacebar to Continue to Night {night}", True, (0,0,0))
     win_subtitle_rect = win_subtitle.get_rect()
     win_subtitle_rect.center = (320,370)
-    return win_title, win_title_rect
+    return win_title, win_title_rect, win_subtitle, win_subtitle_rect
 
 def loss_screen():
     my_loss_title_font = pygame.font.Font("youmurdererbb_reg.ttf",100)
@@ -39,6 +39,17 @@ def loss_screen():
     loss_subtitle_rect = loss_subtitle.get_rect()
     loss_subtitle_rect.center = (320,370)
     return loss_title, loss_title_rect, loss_subtitle, loss_subtitle_rect
+
+def game_win_screen():
+    my_game_win_font = pygame.font.Font("youmurdererbb_reg.ttf",100)
+    game_win_title = my_game_win_font.render("You Won", True, (0,0,0))
+    game_win_title_rect = game_win_title.get_rect()
+    game_win_title_rect.center = (320,300)
+    my_game_win_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",40)
+    game_win_subtitle = my_game_win_subtitle_font.render(f"Press Spacebar to Exit", True, (0,0,0))
+    game_win_subtitle_rect = game_win_subtitle.get_rect()
+    game_win_subtitle_rect.center = (320,370)
+    return game_win_title, game_win_title_rect, game_win_subtitle, game_win_subtitle_rect
     
 def left_desk():
     left_desk = pygame.image.load("left_desk.png")

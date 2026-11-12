@@ -10,8 +10,8 @@ screen = pygame.display.set_mode((640, 640))
 pygame.display.set_caption("Five Nights at Hopper")
 
 title, title_rect, subtitle, subtitle_rect = title_screen()
-win_title, win_title_rect, win_subtitle, win_subtitle_rect = win_screen()
 loss_title, loss_title_rect, loss_subtitle, loss_subtitle_rect = loss_screen()
+
 left_desk, left_desk_rect = left_desk()
 right_desk, right_desk_rect = right_desk()
 
@@ -42,12 +42,13 @@ title_music.stop()
 start_ticks = pygame.time.get_ticks()
 
 night = 1
+game_win = False
 enemy = None
 last_spawn_time = pygame.time.get_ticks()
 spawn_interval = random.randint(0, 10000)
 radio_active = False
 last_radio_time = pygame.time.get_ticks()
-radio_interval = random.randint(0, 10000)
+radio_interval = random.randint(0, 20000)
 
 gameplay_music = pygame.mixer.Sound('gameplay_music.mp3')
 gameplay_music.play(loops = -1)
@@ -79,7 +80,7 @@ while running:
         radio_sounds.play()
         radio_active = True
         last_radio_time = current_time
-        radio_interval = random.randint(0, 10000)
+        radio_interval = random.randint(0, 20000)
        
     screen.blit(draw_room(), (0, 0))
     left_door.draw_left_door(screen)
@@ -101,31 +102,45 @@ while running:
         if current_time - last_radio_time >= 3000:
             running = False
             
-    if pygame.time.get_ticks() - start_ticks >= (10 * 1000):
+    if pygame.time.get_ticks() - start_ticks >= (60 * 1000):
         gameplay_music.stop()
         radio_sounds.stop()
         
         win = True
+        night += 1
+        if night > 5:
+            game_win = True
+            
         while win:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     quit_game()
-                if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-                    start_ticks = pygame.time.get_ticks()
-                    enemy = None
-                    last_spawn_time = pygame.time.get_ticks()
-                    spawn_interval = random.randint(0, 5000)
-                    radio_active = False
-                    last_radio_time = pygame.time.get_ticks()
-                    radio_interval = random.randint(0, 5000)
-                    gameplay_music.play(loops = -1)
-                    win = False
+                if game_win:
+                    screen.blit(draw_room(), (0,0))
+                    game_win_title, game_win_title_rect, game_win_subtitle, game_win_subtitle_rect = game_win_screen()
+                    screen.blit(game_win_title, game_win_title_rect)
+                    screen.blit(game_win_subtitle, game_win_subtitle_rect)
+                    pygame.display.flip()
+                    if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                        quit_game()
+                        
+                else:
+                    screen.blit(draw_room(), (0,0))
+                    win_title, win_title_rect, win_subtitle, win_subtitle_rect = win_screen(night)
+                    screen.blit(win_title, win_title_rect)
+                    screen.blit(win_subtitle, win_subtitle_rect)
+                    pygame.display.flip()
+                    if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                        start_ticks = pygame.time.get_ticks()
+                        enemy = None
+                        last_spawn_time = pygame.time.get_ticks()
+                        spawn_interval = random.randint(0, int(10000/night))
+                        radio_active = False
+                        last_radio_time = pygame.time.get_ticks()
+                        radio_interval = random.randint(0, int(20000/night))
+                        gameplay_music.play(loops = -1)
+                        win = False
 
-            screen.blit(draw_room(), (0,0))
-            screen.blit(win_title, win_title_rect)
-            screen.blit(win_subtitle, win_subtitle_rect)
-            pygame.display.flip()
-            
     clock.tick(60)
     pygame.display.flip()
     
