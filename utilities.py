@@ -24,10 +24,10 @@ def win_screen():
     win_title_rect = win_title.get_rect()
     win_title_rect.center = (320,300)
     my_win_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",40)
-    win_subtitle = my_win_subtitle_font.render("Press Spacebar to Continue to Night 2", True, (0,0,0))
+    win_subtitle = my_win_subtitle_font.render(f"Press Spacebar to Continue to Night {night}", True, (0,0,0))
     win_subtitle_rect = win_subtitle.get_rect()
     win_subtitle_rect.center = (320,370)
-    return win_title, win_title_rect, win_subtitle, win_subtitle_rect
+    return win_title, win_title_rect
 
 def loss_screen():
     my_loss_title_font = pygame.font.Font("youmurdererbb_reg.ttf",100)

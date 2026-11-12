@@ -3,10 +3,11 @@ import random
 from utilities import *
 
 pygame.init()
+pygame.mixer.init()
 clock = pygame.time.Clock()
 
 screen = pygame.display.set_mode((640, 640))
-pygame.display.set_caption("Final Project")
+pygame.display.set_caption("Five Nights at Hopper")
 
 title, title_rect, subtitle, subtitle_rect = title_screen()
 win_title, win_title_rect, win_subtitle, win_subtitle_rect = win_screen()
@@ -19,6 +20,9 @@ left_door = LeftDoor(50, 480)
 right_door = RightDoor(590, 480)
 computer = Computer(450, 480)
 radio = Radio(190, 480)
+
+title_music = pygame.mixer.Sound('title_music.mp3')
+title_music.play(loops = -1)
 
 running = True
 while running:
@@ -34,9 +38,20 @@ while running:
     
     pygame.display.flip()
     
+title_music.stop()
+start_ticks = pygame.time.get_ticks()
+
+night = 1
 enemy = None
 last_spawn_time = pygame.time.get_ticks()
 spawn_interval = random.randint(0, 10000)
+radio_active = False
+last_radio_time = pygame.time.get_ticks()
+radio_interval = random.randint(0, 10000)
+
+gameplay_music = pygame.mixer.Sound('gameplay_music.mp3')
+gameplay_music.play(loops = -1)
+radio_sounds = pygame.mixer.Sound('radio.mp3')
 
 running = True
 while running:
@@ -44,19 +59,27 @@ while running:
         if event.type == pygame.QUIT:
             quit_game()
             
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_e:
-            if hero.rect.colliderect(left_door.rect) or hero.rect.colliderect(right_door.rect):
-                enemy = None
-                last_spawn_time = pygame.time.get_ticks()
-                spawn_interval = random.randint(0, 10000)
-    
-    if pygame.time.get_ticks() >= (5 * 60 * 1000):
-            running = False
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_e:
+                if hero.rect.colliderect(left_door.rect) or hero.rect.colliderect(right_door.rect):
+                    enemy = None
+                    last_spawn_time = pygame.time.get_ticks()
+                    spawn_interval = random.randint(0, 10000)
+            if event.key == pygame.K_f:
+                if hero.rect.colliderect(radio.rect) and radio_active:
+                    radio_sounds.stop()
+                    radio_active = False
+                    last_radio_time = pygame.time.get_ticks()
         
     current_time = pygame.time.get_ticks()
     if enemy is None and current_time - last_spawn_time >= spawn_interval:
         spawn_x = random.choice([50, 590])
         enemy = Enemy(spawn_x, 480)
+    if current_time - last_radio_time >= radio_interval:
+        radio_sounds.play()
+        radio_active = True
+        last_radio_time = current_time
+        radio_interval = random.randint(0, 10000)
        
     screen.blit(draw_room(), (0, 0))
     left_door.draw_left_door(screen)
@@ -74,10 +97,43 @@ while running:
         enemy.update()
         if enemy.rect.width >= hero.rect.width:
             running = False
+    if radio_active:
+        if current_time - last_radio_time >= 3000:
+            running = False
+            
+    if pygame.time.get_ticks() - start_ticks >= (10 * 1000):
+        gameplay_music.stop()
+        radio_sounds.stop()
+        
+        win = True
+        while win:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    quit_game()
+                if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                    start_ticks = pygame.time.get_ticks()
+                    enemy = None
+                    last_spawn_time = pygame.time.get_ticks()
+                    spawn_interval = random.randint(0, 5000)
+                    radio_active = False
+                    last_radio_time = pygame.time.get_ticks()
+                    radio_interval = random.randint(0, 5000)
+                    gameplay_music.play(loops = -1)
+                    win = False
+
+            screen.blit(draw_room(), (0,0))
+            screen.blit(win_title, win_title_rect)
+            screen.blit(win_subtitle, win_subtitle_rect)
+            pygame.display.flip()
             
     clock.tick(60)
     pygame.display.flip()
     
+gameplay_music.stop()
+
+jumpscare = pygame.mixer.Sound('jumpscare.mp3')
+jumpscare.play()
+
 running = True
 while running:
     for event in pygame.event.get():
