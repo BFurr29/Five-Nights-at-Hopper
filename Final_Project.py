@@ -42,6 +42,8 @@ title_music.stop()
 start_ticks = pygame.time.get_ticks()
 
 night = 1
+last_clock_time = pygame.time.get_ticks()
+game_time = 0
 game_win = False
 enemy = None
 last_spawn_time = pygame.time.get_ticks()
@@ -73,6 +75,9 @@ while running:
                     last_radio_time = pygame.time.get_ticks()
         
     current_time = pygame.time.get_ticks()
+    if current_time - last_clock_time >= 10 * 1000:
+        game_time += 1
+        last_clock_time = current_time
     if enemy is None and current_time - last_spawn_time >= spawn_interval:
         spawn_x = random.choice([50, 590])
         enemy = Enemy(spawn_x, 480)
@@ -83,6 +88,8 @@ while running:
         radio_interval = random.randint(0, 20000)
        
     screen.blit(draw_room(), (0, 0))
+    game_clock, game_clock_rect = draw_game_clock(game_time)
+    screen.blit(game_clock, game_clock_rect)
     left_door.draw_left_door(screen)
     right_door.draw_right_door(screen)
     screen.blit(left_desk, left_desk_rect)
@@ -139,6 +146,8 @@ while running:
                         last_radio_time = pygame.time.get_ticks()
                         radio_interval = random.randint(0, int(20000/night))
                         gameplay_music.play(loops = -1)
+                        game_time = 0
+                        last_clock_time = pygame.time.get_ticks()
                         win = False
 
     clock.tick(60)

@@ -7,45 +7,52 @@ def draw_room():
     background.blit(room,(0,0))
     return background
 
+def draw_game_clock(game_time):
+    my_game_clock_font = pygame.font.Font("youmurdererbb_reg.ttf",30)
+    game_clock = my_game_clock_font.render(f"0{game_time}00", True, (0,0,0))
+    game_clock_rect = game_clock.get_rect()
+    game_clock_rect.center = (600,30)
+    return game_clock, game_clock_rect
+    
 def title_screen():
-    my_title_font = pygame.font.Font("youmurdererbb_reg.ttf",100)
+    my_title_font = pygame.font.Font("youmurdererbb_reg.ttf",90)
     title = my_title_font.render("Five Nights at Hopper", True, (0,0,0))
     title_rect = title.get_rect()
     title_rect.center = (320,300)
-    my_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",40)
+    my_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",30)
     subtitle = my_subtitle_font.render("Press Spacebar to Begin", True, (0,0,0))
     subtitle_rect = subtitle.get_rect()
     subtitle_rect.center = (320,370)
     return title, title_rect, subtitle, subtitle_rect
 
 def win_screen(night):
-    my_win_font = pygame.font.Font("youmurdererbb_reg.ttf",100)
+    my_win_font = pygame.font.Font("youmurdererbb_reg.ttf",90)
     win_title = my_win_font.render("You Survived", True, (0,0,0))
     win_title_rect = win_title.get_rect()
     win_title_rect.center = (320,300)
-    my_win_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",40)
+    my_win_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",30)
     win_subtitle = my_win_subtitle_font.render(f"Press Spacebar to Continue to Night {night}", True, (0,0,0))
     win_subtitle_rect = win_subtitle.get_rect()
     win_subtitle_rect.center = (320,370)
     return win_title, win_title_rect, win_subtitle, win_subtitle_rect
 
 def loss_screen():
-    my_loss_title_font = pygame.font.Font("youmurdererbb_reg.ttf",100)
+    my_loss_title_font = pygame.font.Font("youmurdererbb_reg.ttf",90)
     loss_title = my_loss_title_font.render("You Died", True, (0,0,0))
     loss_title_rect = loss_title.get_rect()
     loss_title_rect.center = (320,300)
-    my_loss_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",40)
+    my_loss_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",30)
     loss_subtitle = my_loss_subtitle_font.render("Press Spacebar to Exit", True, (0,0,0))
     loss_subtitle_rect = loss_subtitle.get_rect()
     loss_subtitle_rect.center = (320,370)
     return loss_title, loss_title_rect, loss_subtitle, loss_subtitle_rect
 
 def game_win_screen():
-    my_game_win_font = pygame.font.Font("youmurdererbb_reg.ttf",100)
+    my_game_win_font = pygame.font.Font("youmurdererbb_reg.ttf",90)
     game_win_title = my_game_win_font.render("You Win", True, (0,0,0))
     game_win_title_rect = game_win_title.get_rect()
     game_win_title_rect.center = (320,300)
-    my_game_win_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",40)
+    my_game_win_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",30)
     game_win_subtitle = my_game_win_subtitle_font.render(f"Press Spacebar to Exit", True, (0,0,0))
     game_win_subtitle_rect = game_win_subtitle.get_rect()
     game_win_subtitle_rect.center = (320,370)
