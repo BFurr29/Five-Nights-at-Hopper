@@ -21,15 +21,19 @@ def draw_game_clock(game_time):
     return game_clock, game_clock_rect
     
 def title_screen():
-    my_title_font = pygame.font.Font("youmurdererbb_reg.ttf",90)
+    my_title_font = pygame.font.Font("youmurdererbb_reg.ttf",95)
     title = my_title_font.render("Five Nights at Hopper", True, (0,0,0))
     title_rect = title.get_rect()
-    title_rect.center = (320,300)
-    my_subtitle_font = pygame.font.Font("youmurdererbb_reg.ttf",30)
-    subtitle = my_subtitle_font.render("Press Spacebar to Begin", True, (0,0,0))
-    subtitle_rect = subtitle.get_rect()
-    subtitle_rect.center = (320,370)
-    return title, title_rect, subtitle, subtitle_rect
+    title_rect.center = (320,280)
+    my_play_font = pygame.font.Font("youmurdererbb_reg.ttf",50)
+    play = my_play_font.render("Continue", True, (0,0,0))
+    play_rect = play.get_rect()
+    play_rect.center = (320,420)
+    my_end_font = pygame.font.Font("youmurdererbb_reg.ttf",50)
+    end = my_end_font.render("Quit", True, (0,0,0))
+    end_rect = end.get_rect()
+    end_rect.center = (320,480)
+    return title, title_rect, play, play_rect, end, end_rect
 
 def win_screen(night):
     my_win_font = pygame.font.Font("youmurdererbb_reg.ttf",90)

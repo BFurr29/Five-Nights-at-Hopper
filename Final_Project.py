@@ -9,7 +9,7 @@ clock = pygame.time.Clock()
 screen = pygame.display.set_mode((640, 640))
 pygame.display.set_caption("Five Nights at Hopper")
 
-title, title_rect, subtitle, subtitle_rect = title_screen()
+title, title_rect, play, play_rect, end, end_rect = title_screen()
 loss_title, loss_title_rect, loss_subtitle, loss_subtitle_rect = loss_screen()
 
 left_desk, left_desk_rect = left_desk()
@@ -29,12 +29,17 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             quit_game()
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            running = False
-    
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            mouse_pos = pygame.mouse.get_pos()
+            if play_rect.collidepoint(mouse_pos):
+                running = False
+            if end_rect.collidepoint(mouse_pos):
+                quit_game()
+                
     screen.blit(draw_room(), (0,0))
     screen.blit(title, title_rect)
-    screen.blit(subtitle, subtitle_rect)
+    screen.blit(play, play_rect)
+    screen.blit(end, end_rect)
     
     pygame.display.flip()
     
