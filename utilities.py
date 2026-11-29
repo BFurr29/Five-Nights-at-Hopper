@@ -3,9 +3,15 @@ import random
 
 def draw_room():
     background = pygame.Surface((640,640))
-    room = pygame.image.load("background.jpg")
+    room = pygame.image.load("background.png")
     background.blit(room,(0,0))
     return background
+
+def draw_lab():
+    lab_background = pygame.Surface((640,640))
+    lab_room = pygame.image.load("lab.png")
+    lab_background.blit(lab_room,(0,0))
+    return lab_background
 
 def draw_game_clock(game_time):
     my_game_clock_font = pygame.font.Font("youmurdererbb_reg.ttf",30)
@@ -99,7 +105,7 @@ class Computer():
         self.image = pygame.image.load("computer.png")
         self.rect = self.image.get_rect()
         self.rect.center = (x,y)
-        
+     
     def draw_computer(self, screen):
         screen.blit(self.image, self.rect)
         

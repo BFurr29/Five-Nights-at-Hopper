@@ -17,4 +17,5 @@ survive by closing the heavy security doors and turning off the radio.
 * Press D to move to the right
 * Press E to close the door
 * Press F to turn off the radio
+* Click on the computer to check the security cameras
 * Survive five nights to win

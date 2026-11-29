@@ -51,6 +51,7 @@ spawn_interval = random.randint(0, 10000)
 radio_active = False
 last_radio_time = pygame.time.get_ticks()
 radio_interval = random.randint(0, 20000)
+cameras_active = False
 
 gameplay_music = pygame.mixer.Sound('gameplay_music.mp3')
 gameplay_music.play(loops = -1)
@@ -73,7 +74,13 @@ while running:
                     radio_sounds.stop()
                     radio_active = False
                     last_radio_time = pygame.time.get_ticks()
-        
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            mouse_pos = pygame.mouse.get_pos()
+            if cameras_active:
+                cameras_active = False
+            if computer.rect.collidepoint(mouse_pos):
+                cameras_active = True
+                                      
     current_time = pygame.time.get_ticks()
     if current_time - last_clock_time >= 10 * 1000:
         game_time += 1
@@ -108,6 +115,8 @@ while running:
     if radio_active:
         if current_time - last_radio_time >= 3000:
             running = False
+    if cameras_active:
+        screen.blit(draw_lab(), (0,0))
             
     if pygame.time.get_ticks() - start_ticks >= (60 * 1000):
         gameplay_music.stop()
